@@ -3,7 +3,7 @@
 ## Setup
 
 ```bash
-cd private-ai-infra/model-artifact-manager
+cd model-artifact-manager
 uv venv
 uv pip install -e '.[dev]'
 uv run model-cache version

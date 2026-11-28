@@ -87,7 +87,7 @@ See [`docs/architecture.md`](docs/architecture.md) for details.
 ## Quick start
 
 ```bash
-cd private-ai-infra/model-artifact-manager
+cd model-artifact-manager
 uv venv
 uv pip install -e '.[dev]'
 
