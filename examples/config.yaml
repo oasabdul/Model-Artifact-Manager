@@ -1,0 +1,24 @@
+apiVersion: pai/v1
+kind: ModelCacheConfig
+metadata:
+  name: production-local
+  labels:
+    environment: production
+spec:
+  cache_dir: /var/lib/pai/models
+  state_dir: /var/lib/pai/model-cache
+  quota_bytes: 2000000000000
+  free_space_reserve_bytes: 100000000000
+  lease_ttl_seconds: 86400
+  max_workers: 8
+  destinations:
+    - name: peer-gpu-02
+      type: local
+      path: /mnt/models
+    - name: backup-minio
+      type: s3
+      endpoint: ${S3_ENDPOINT:-http://minio.example:9000}
+      bucket: ${S3_BUCKET:-pai-models}
+      prefix: models
+      region: us-east-1
+      profile: default

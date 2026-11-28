@@ -1,0 +1,31 @@
+{
+  "schema_version": "1",
+  "model_id": "acme/tiny-model",
+  "revision": "v1.0",
+  "source": "import",
+  "created_at": "2026-11-28T10:00:00Z",
+  "license": "apache-2.0",
+  "size_bytes": 3282,
+  "files": [
+    {
+      "path": "config.json",
+      "size_bytes": 1234,
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "verified": true,
+      "checksum_source": "supplied_manifest"
+    },
+    {
+      "path": "model.safetensors",
+      "size_bytes": 2048,
+      "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "verified": true,
+      "checksum_source": "supplied_manifest"
+    }
+  ],
+  "verified": true,
+  "resolved_revision": null,
+  "complete": true,
+  "allow_patterns": null,
+  "ignore_patterns": null,
+  "warnings": []
+}

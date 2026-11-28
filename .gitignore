@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+src/*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+.nox/
+
+# Databases and local state
+*.db
+*.db-wal
+*.db-shm
+.model-cache-demo/
+demo-output/
+.cache/
+
+# Environment and secrets
+.env
+.env.local
+*.pem
+*.key
+!.env.example
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
