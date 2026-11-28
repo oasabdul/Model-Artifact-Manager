@@ -1,7 +1,7 @@
 # model-artifact-manager
 
 A production-oriented CLI for downloading, verifying, registering, storing, distributing,
-importing, and pruning private AI model artifacts. It uses the official
+importing, exporting manifests for, and pruning private AI model artifacts. It uses the official
 [`huggingface_hub`](https://github.com/huggingface/huggingface_hub) library for Hub access, keeps
 a SQLite registry, writes deterministic manifests, protects actively leased models, and works
 offline for import, verification, accounting, prune planning, and its demo.
@@ -17,6 +17,7 @@ Python `>=3.11` · CLI `model-cache` · version `0.1.0` · Apache-2.0.
 - **Register** the model, its files, licences, leases, and usage in a local SQLite registry.
 - **Account** for disk usage, quota, free-space reserve, and unused models.
 - **Distribute** a verified artifact to a local peer or an S3-compatible bucket.
+- **Export** the canonical `pai-manifest.json` for air-gapped verification or handoff.
 - **Import** a model directory from air-gapped media without network access.
 - **Prune** old, unleased models with a dry-run first and an atomic rename-to-trash deletion.
 - **Protect** models that a runtime manager has leased with `mark-in-use`.
@@ -79,6 +80,7 @@ Key modules:
 - `verify.py` — full or sampled checksum verification.
 - `distribute.py` — local and S3 adapters.
 - `importer.py` — offline import with hashing and optional supplied manifest.
+- `exporter.py` — validated manifest export for air-gapped handoff.
 - `service.py` — leases, prune, remove, inspect, listing, storage.
 - `paths.py`, `locks.py`, `redact.py` — traversal safety, advisory locks, secret redaction.
 
@@ -188,6 +190,7 @@ model-cache download MODEL [--revision REV] [--cache-dir DIR] [--token-file FILE
 model-cache list [--json] [--cache-dir DIR]
 model-cache inspect MODEL [--revision REV] [--json]
 model-cache verify MODEL [--revision REV] [--sample N] [--json]
+model-cache export-manifest MODEL [--revision REV] [--output FILE] [--json]
 model-cache distribute MODEL [--revision REV] --destination NAME [--dry-run] [--json]
 model-cache storage [--cache-dir DIR] [--json]
 model-cache prune [--dry-run] [--yes] [--max-age-days N] [--expire-leases] [--json]
@@ -210,6 +213,10 @@ uv run model-cache download Qwen/Qwen2.5-0.5B-Instruct --revision main
 # Inspect and verify.
 uv run model-cache inspect Qwen/Qwen2.5-0.5B-Instruct
 uv run model-cache verify Qwen/Qwen2.5-0.5B-Instruct
+
+# Export a validated manifest for an air-gapped import.
+uv run model-cache export-manifest Qwen/Qwen2.5-0.5B-Instruct \
+  --output /media/usb/pai-manifest.json
 
 # Protect while a runtime uses the path.
 uv run model-cache mark-in-use Qwen/Qwen2.5-0.5B-Instruct --owner runtime-gpu-01

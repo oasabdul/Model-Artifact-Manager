@@ -139,6 +139,24 @@ Manifest writes use a temporary file in the same directory, `fsync`, `os.replace
 `fsync`. A crash cannot expose a half-written manifest. The manifest is written inside staging
 before promotion, and copied atomically to distribution targets as the final file.
 
+### Exporting a manifest
+
+`model-cache export-manifest MODEL [--revision REV] [--output FILE] [--json]` emits the registered
+cache's canonical manifest without copying model files. Before writing anything it checks:
+
+- the model/revision is registered and its recorded directory exists;
+- the directory is not a symlink and stays inside the cache root;
+- `pai-manifest.json` validates and its identity matches the registry row;
+- the canonical manifest hash matches the registry's `manifest_hash`;
+- the registry's recorded size and file count match the manifest;
+- manifest paths are traversal-safe, all listed files exist, no unexpected files exist, and every
+  file size matches.
+
+File output uses the same atomic owner-only write path as other manifests. Stdout export writes the
+document alone, so it is safe to redirect. `--json` returns a result object with an embedded
+`manifest` instead. This is structural consistency checking, not a full checksum rehash; use
+`verify` when file contents must be rehashed.
+
 ## Lease semantics
 
 ```text

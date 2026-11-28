@@ -23,7 +23,10 @@ from .utils import format_bytes, json_default
 app = typer.Typer(
     add_completion=False,
     no_args_is_help=True,
-    help="Download, verify, cache, account for, distribute, import, and prune model artifacts.",
+    help=(
+        "Download, verify, cache, account for, distribute, import, export manifests for, "
+        "and prune model artifacts."
+    ),
 )
 config_app = typer.Typer(help="Validate and display resolved configuration.")
 app.add_typer(config_app, name="config")
@@ -371,6 +374,47 @@ def verify_command(
                 )
         if result.status == "failed":
             raise typer.Exit(code=1)
+    except ModelCacheError as exc:
+        _fail(exc, as_json)
+    except typer.Exit:
+        raise
+    except Exception as exc:  # pragma: no cover
+        _internal_error(exc, as_json)
+
+
+@app.command("export-manifest")
+def export_manifest_command(
+    model: Annotated[str, typer.Argument(help="Model ID: publisher/model.")],
+    revision: RevisionOpt = "main",
+    output: Annotated[
+        Path | None,
+        typer.Option("--output", help="Write the manifest to FILE instead of stdout."),
+    ] = None,
+    cache_dir: CacheOpt = None,
+    state_dir: StateOpt = None,
+    config: ConfigOpt = None,
+    as_json: JsonOpt = False,
+) -> None:
+    """Export a cached model's canonical manifest for offline handoff."""
+
+    try:
+        result = _manager(config, cache_dir, state_dir).export_manifest(
+            model, revision, output=output
+        )
+        if as_json:
+            _emit_json(result.as_dict())
+            return
+        if result.output is None:
+            sys.stdout.write(result.manifest_bytes().decode("utf-8"))
+            sys.stdout.flush()
+            _print_warnings(result.warnings)
+            return
+        typer.echo(f"exported: {result.model_id}@{result.revision}")
+        typer.echo(f"  output: {result.output}")
+        typer.echo(f"  files: {result.file_count}; size: {result.size_human}")
+        typer.echo(f"  verified: {result.verified}; complete: {result.complete}")
+        typer.echo(f"  manifest hash: {result.manifest_hash}")
+        _print_warnings(result.warnings)
     except ModelCacheError as exc:
         _fail(exc, as_json)
     except typer.Exit:

@@ -23,6 +23,7 @@ hub, or act as an HTTP downloader.
 | `storage.py` | Disk usage, quota/reserve, capacity guard, storage report |
 | `distribute.py` | Local copy/resume and S3 HEAD-based distribution |
 | `importer.py` | Offline source validation, hashing, supplied-manifest verification, copy/move |
+| `exporter.py` | Registry/cache consistency validation and canonical manifest export |
 | `fsops.py` | Same-filesystem staging promotion, rollback, trash rename |
 | `service.py` | Lease operations, prune/remove, list/inspect, service facade |
 | `redact.py`, `tokens.py` | Secret detection, token file permission checks |

@@ -123,6 +123,17 @@ The tool itself deliberately does not extract archives; extraction is an externa
 If a manifest is shipped separately, verify its own transport checksum and review its metadata before
 using it as the expected air-gap truth.
 
+To produce that standalone expected manifest without moving the model tree:
+
+```bash
+model-cache export-manifest publisher/model --revision v1.0 \
+  --output /media/handoff/pai-manifest.json
+```
+
+`export-manifest` checks the registry, canonical hash, file set, and sizes before writing, so an
+inconsistent cache cannot silently become the air-gap reference. It does not rehash file contents;
+run `model-cache verify` first when that assurance is required.
+
 ## Warnings and unsafe formats
 
 A warning is recorded when files use pickle-based weights (`.bin`, `.pt`, `.pth`, `.ckpt`,

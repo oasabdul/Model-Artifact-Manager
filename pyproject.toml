@@ -49,8 +49,8 @@ dev = [
 model-cache = "model_artifact_manager.cli:main"
 
 [project.urls]
-Documentation = "https://github.com/oasabdul/model-artifact-manager"
-Source = "https://github.com/oasabdul/model-artifact-manager"
+Documentation = "https://github.com/oasabdul/Model-Artifact-Manager"
+Source = "https://github.com/oasabdul/Model-Artifact-Manager"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/model_artifact_manager"]

@@ -15,6 +15,7 @@ uv run model-cache <command> --help
 | `--cache-dir DIR` | model-reading commands | Override cache root |
 | `--state-dir DIR` | most commands | Override registry/lock directory |
 | `--revision REV` | model commands | Branch, tag, or commit; default `main` |
+| `--output PATH` | export-manifest, demo | Manifest file or demo workspace |
 | `--json` | most commands | Machine-readable stdout; errors on stderr |
 | `--dry-run` | download, distribute, prune, import, remove | Plan without changing state |
 
@@ -86,6 +87,34 @@ model-cache verify publisher/model --json
   as `size_only` and the result is `partial`, never claimed as checksum-verified.
 - Exit code is `1` on missing, modified, extra, symlinked, or hash-mismatched content; `0` for
   `ok`/`partial`.
+
+## `export-manifest`
+
+```bash
+model-cache export-manifest publisher/model
+model-cache export-manifest publisher/model --revision v1.0 --output /media/usb/pai-manifest.json
+model-cache export-manifest publisher/model --revision v1.0 --json
+model-cache export-manifest publisher/model --revision v1.0 --output out.json --json
+```
+
+- Resolves the model and revision from the local registry, then requires the registered cache
+  directory to still exist.
+- Validates the cached `pai-manifest.json`: schema, model/revision identity, canonical hash against
+  the registry, recorded file count and size, symlink safety, the exact on-disk file set, and each
+  file size. Any inconsistency is an error rather than an export of doubtful metadata.
+- Structural validation does not rehash every file. Run `model-cache verify` first when full
+  checksum coverage is required.
+- Without `--output`, the manifest document is the only stdout output, so it can be piped or
+  redirected. With `--output`, the manifest is written atomically with owner-only permissions where
+  practical, and a human summary is printed.
+- `--json` emits a result object instead of the bare document. It includes `status`, `model_id`,
+  `revision`, `path`, `output`, `manifest_hash`, size and file counts, verification/completeness
+  flags, warnings, and the full `manifest` object.
+- The manifest schema has no token or credential fields; human and JSON command output is redacted.
+- Exit code is `1` when the model/revision is not registered, the cache path is missing, or the
+  manifest and cache disagree.
+- Use the exported file with `import --manifest ... --verify-checksums` on an air-gapped host, or
+  ship it beside a model archive as the expected truth.
 
 ## `distribute`
 
@@ -213,6 +242,8 @@ model-cache config show --config examples/config.yaml
 ## JSON conventions
 
 - Success objects are JSON objects on stdout.
+- `export-manifest` writes the manifest document itself to stdout unless `--json` (a result object
+  with an embedded `manifest`) or `--output` is used.
 - Download progress is one JSON object per line on stdout; the final line is the result.
 - Errors are a JSON object on stderr with `{"event":"error","ok":false,"error":{"type","message"}}`.
 - Human progress and logs go to stderr, keeping stdout parseable.
@@ -228,8 +259,9 @@ model-cache config show --config examples/config.yaml
 | Click/Typer usage code | Invalid arguments/options, emitted by Click before the command runs |
 
 `prune` exits `1` if any individual deletion failed after reporting results. `verify` exits `1` on
-failed verification. A `remove` without `--yes`, an active lease without `--force`, and a conflict
-without `--replace` all exit `1`.
+failed verification. `export-manifest` exits `1` for an unregistered model, a missing cache path, or
+an inconsistent manifest. A `remove` without `--yes`, an active lease without `--force`, and a
+conflict without `--replace` all exit `1`.
 
 ## Scripting examples
 

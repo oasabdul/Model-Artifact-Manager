@@ -21,6 +21,8 @@ from .errors import (
     RegistryError,
     ValidationError,
 )
+from .exporter import ExportResult
+from .exporter import export_manifest as export_model_manifest
 from .fsops import move_to_trash, purge_trash
 from .importer import ImportResult, import_model
 from .locks import model_lock, registry_lock
@@ -340,6 +342,21 @@ class ModelCache:
             "leases": lease_views,
             "recent_usage": usage,
         }
+
+    def export_manifest(
+        self,
+        model_id: str,
+        revision: str = "main",
+        *,
+        output: Path | None = None,
+    ) -> ExportResult:
+        return export_model_manifest(
+            self.registry,
+            self.settings,
+            model_id,
+            revision,
+            output=output,
+        )
 
     def verify(
         self,

@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Added
+
+- `model-cache export-manifest MODEL [--revision REV] [--output FILE] [--json]` writes a validated
+  canonical `pai-manifest.json` to stdout or an atomically created owner-only file for air-gapped
+  verification and handoff. It refuses unregistered models, missing cache paths, identity or
+  manifest-hash mismatches, unexpected or missing files, and size drift.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added
@@ -61,5 +68,5 @@ All notable changes to this project are documented here. The format is based on
 - Lease locks are advisory and local; SQLite is not a multi-host database.
 - Stale leases remain protective until explicitly expired.
 
-[Unreleased]: https://github.com/oasabdul/model-artifact-manager/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/oasabdul/model-artifact-manager/releases/tag/v0.1.0
+[Unreleased]: https://github.com/oasabdul/Model-Artifact-Manager/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/oasabdul/Model-Artifact-Manager/releases/tag/v0.1.0
