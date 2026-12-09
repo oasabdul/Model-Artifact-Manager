@@ -292,7 +292,8 @@ network behaviour.
 | Hub 401/403 | Set `HF_TOKEN` or pass an owner-only `--token-file`. Never put tokens in YAML or shell history. |
 | S3 `NoCredentials` | Configure the boto3 environment/profile chain; credentials are never read from YAML. |
 
-More: [`docs/troubleshooting.md`](docs/troubleshooting.md).
+More: [`docs/troubleshooting.md`](docs/troubleshooting.md) and the
+[FAQ](docs/faq.md).
 
 ## Security
 
