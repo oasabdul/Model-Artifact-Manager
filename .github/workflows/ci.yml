@@ -9,10 +9,16 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  # Superseded pull-request runs are cancelled; main pushes run to completion.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     name: Python ${{ matrix.python }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -28,6 +34,9 @@ jobs:
       - name: Check version consistency
         run: |
           test "$(cat VERSION)" = "$(uv run python -c 'import model_artifact_manager; print(model_artifact_manager.__version__)')"
+      - name: Check module entry point
+        if: matrix.python == '3.11'
+        run: uv run python -m model_artifact_manager version
       - name: Ruff
         run: uv run ruff check .
       - name: Mypy
@@ -44,6 +53,7 @@ jobs:
     name: Package build
     runs-on: ubuntu-latest
     needs: test
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
