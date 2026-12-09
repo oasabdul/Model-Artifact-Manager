@@ -176,11 +176,20 @@ def download_command(
         list[str] | None, typer.Option("--ignore-pattern", help="Hub ignore pattern (repeatable).")
     ] = None,
     max_workers: Annotated[
-        int | None, typer.Option("--max-workers", min=1, max=64)
+        int | None,
+        typer.Option(
+            "--max-workers",
+            min=1,
+            max=64,
+            help="Parallel workers (1-64).",
+        ),
     ] = None,
     as_json: JsonOpt = False,
 ) -> None:
-    """Download a model snapshot through huggingface_hub into a deterministic cache path."""
+    """Download a model snapshot through huggingface_hub into a deterministic cache path.
+
+    The worker count defaults to the configured max_workers value and must be between 1 and 64.
+    """
 
     def progress(event: dict[str, object]) -> None:
         if as_json:
@@ -340,7 +349,11 @@ def verify_command(
     revision: RevisionOpt = "main",
     sample: Annotated[
         int | None,
-        typer.Option("--sample", min=1, help="Rehash a deterministic sample of N files."),
+        typer.Option(
+            "--sample",
+            min=1,
+            help="Sample N files; check all sizes.",
+        ),
     ] = None,
     cache_dir: CacheOpt = None,
     state_dir: StateOpt = None,
@@ -368,8 +381,9 @@ def verify_command(
                 typer.echo(f"problem [{problem.kind}] {problem.path}: {problem.message}", err=True)
             if result.status == "partial":
                 typer.echo(
-                    "note: verification is partial; files without source checksums are "
-                    "size-checked only. Run with a full manifest to claim checksum coverage.",
+                    "note: verification is partial because some files have no source checksum; "
+                    "only their sizes were checked. Re-download from a source that publishes "
+                    "SHA-256 to claim checksum coverage.",
                     err=True,
                 )
         if result.status == "failed":

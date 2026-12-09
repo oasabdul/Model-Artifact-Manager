@@ -41,6 +41,17 @@ def test_version() -> None:
     assert payload == {"name": "model-cache", "version": "0.1.0"}
 
 
+def test_help_explains_worker_limit_and_sampled_verification() -> None:
+    download_help = runner.invoke(app, ["download", "--help"])
+    assert download_help.exit_code == 0
+    assert "Parallel workers (1-64)." in download_help.output
+    assert "worker count defaults to the configured max_workers" in download_help.output.lower()
+
+    verify_help = runner.invoke(app, ["verify", "--help"])
+    assert verify_help.exit_code == 0
+    assert "Sample N files; check all sizes." in verify_help.output
+
+
 def test_import_list_inspect_verify_storage_cli(tmp_path: Path, fixture_model: Path) -> None:
     cache = tmp_path / "cache"
     state = tmp_path / "state"
