@@ -15,6 +15,21 @@ uv pip install -e '.[dev]'
 uv run model-cache demo
 ```
 
+## Optional pre-commit hooks
+
+The repository ships a `.pre-commit-config.yaml` with Ruff lint fixes and Ruff formatting for staged
+Python files. `pre-commit` is not a project dependency; install it into the development environment
+if you want the hooks:
+
+```bash
+uv pip install pre-commit
+uv run pre-commit install
+uv run pre-commit run --all-files
+```
+
+Hooks are a convenience, not a substitute for the required checks below. Ruff formatting may rewrite
+staged files, so review the result before committing. CI does not run `pre-commit`.
+
 ## Required checks
 
 ```bash

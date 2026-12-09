@@ -1,0 +1,13 @@
+# Optional local hooks. CI remains the source of truth; install with:
+#   uv pip install pre-commit
+#   uv run pre-commit install
+minimum_pre_commit_version: "3.5.0"
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+        name: ruff check (staged Python)
+        args: [--fix]
+      - id: ruff-format
+        name: ruff format (staged Python)
