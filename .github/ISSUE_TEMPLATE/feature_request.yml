@@ -1,0 +1,75 @@
+name: Feature request
+description: Propose a focused improvement to the CLI, registry, distribution, or documentation.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please describe the problem before the solution. This project prioritizes checksum honesty,
+        offline testability, traversal safety, and destructive-operation gating over feature count.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What workflow is difficult or impossible today? Who is affected?
+      placeholder: Describe the operational problem, not only the desired command.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: |
+        Sketch the command, configuration, manifest field, or documentation change. Include dry-run
+        and failure behaviour where relevant.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - Download and resume
+        - Checksums and verification
+        - Registry and storage accounting
+        - Leases and prune/remove safety
+        - Local distribution
+        - S3 distribution
+        - Air-gapped import or manifest export
+        - Configuration and CLI
+        - Documentation, examples, or demo
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing commands, scripts, or external tools that partially solve the problem.
+    validations:
+      required: false
+
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety and compatibility impact
+      description: |
+        Does this affect checksum claims, path validation, symlink handling, atomicity, leases, or
+        offline operation? Does it add a dependency or change the manifest schema?
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and the roadmap.
+          required: true
+        - label: I can help test the change with an offline fixture.
+          required: false
