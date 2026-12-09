@@ -315,7 +315,8 @@ another process. See [`SECURITY.md`](SECURITY.md) and [`docs/security.md`](docs/
 ## Contributing
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md). Contributions must keep the default test suite offline,
-preserve checksum honesty, avoid real credentials, and keep destructive operations gated.
+preserve checksum honesty, avoid real credentials, and keep destructive operations gated. Planned
+improvements and explicit non-goals are listed in the [roadmap](docs/roadmap.md).
 
 ## Licence
 
