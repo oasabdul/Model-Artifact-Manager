@@ -3,6 +3,9 @@
 Thanks for improving `model-artifact-manager`. The project is a real CLI/library: changes must keep
 the offline test suite meaningful, checksum claims honest, and destructive operations safe.
 
+By participating, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report unacceptable
+behavior privately via GitHub at [@oasabdul](https://github.com/oasabdul).
+
 ## Development setup
 
 ```bash
