@@ -31,7 +31,7 @@ dependencies = [
   "pydantic>=2.7,<3",
   "PyYAML>=6.0,<7",
   "huggingface_hub>=0.24,<2",
-  "rich>=13,<15",
+  "rich>=13,<16",
 ]
 
 [project.optional-dependencies]
