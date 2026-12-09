@@ -13,6 +13,11 @@ All notable changes to this project are documented here. The format is based on
   verification and handoff. It refuses unregistered models, missing cache paths, identity or
   manifest-hash mismatches, unexpected or missing files, and size drift.
 
+### Tests
+
+- Cover supplied-manifest identity and revision mismatches during offline import, asserting that the
+  target and registry remain unchanged.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added

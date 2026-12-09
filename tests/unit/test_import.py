@@ -8,6 +8,7 @@ import pytest
 from model_artifact_manager.errors import (
     ChecksumMismatchError,
     ConflictError,
+    ManifestError,
     PathSafetyError,
     ValidationError,
 )
@@ -24,7 +25,13 @@ from model_artifact_manager.paths import model_path, walk_model_files
 from tests.support import make_model_fixture
 
 
-def _expected_manifest(source: Path, *, license: str | None = None) -> Manifest:
+def _expected_manifest(
+    source: Path,
+    *,
+    license: str | None = None,
+    model_id: str = "acme/tiny-model",
+    revision: str = "main",
+) -> Manifest:
     files = []
     for relative, path in walk_model_files(source):
         content = path.read_bytes()
@@ -38,8 +45,8 @@ def _expected_manifest(source: Path, *, license: str | None = None) -> Manifest:
             )
         )
     return build_manifest(
-        model_id="acme/tiny-model",
-        revision="main",
+        model_id=model_id,
+        revision=revision,
         source="import",
         files=files,
         license=license,
@@ -169,6 +176,42 @@ def test_import_with_supplied_manifest_checksum_mismatch(
     manifest_path = tmp_path / "bad-manifest.json"
     write_manifest(manifest_path, broken)
     with pytest.raises(ChecksumMismatchError):
+        manager.import_model(
+            fixture_model,
+            "acme/tiny-model",
+            "main",
+            manifest_path=manifest_path,
+            verify_checksums=True,
+        )
+    assert not model_path(settings.cache_dir, "acme/tiny-model", "main").exists()
+    assert manager.registry.get_model("acme/tiny-model", "main") is None
+
+
+@pytest.mark.parametrize(
+    ("manifest_model_id", "manifest_revision"),
+    [
+        ("acme/other-model", "main"),
+        ("acme/tiny-model", "v9"),
+    ],
+)
+def test_import_supplied_manifest_identity_mismatch_is_refused(
+    settings_factory,
+    fixture_model,
+    manager_factory,
+    tmp_path: Path,
+    manifest_model_id: str,
+    manifest_revision: str,
+) -> None:
+    settings = settings_factory()
+    manager = manager_factory(settings)
+    expected = _expected_manifest(
+        fixture_model,
+        model_id=manifest_model_id,
+        revision=manifest_revision,
+    )
+    manifest_path = tmp_path / "wrong-identity.json"
+    write_manifest(manifest_path, expected)
+    with pytest.raises(ManifestError, match="does not match"):
         manager.import_model(
             fixture_model,
             "acme/tiny-model",
