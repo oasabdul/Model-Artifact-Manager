@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/oasabdul/Model-Artifact-Manager/security/advisories/new
+    about: Report token leaks, path escapes, checksum false claims, or lease bypasses privately.
+  - name: Read the documentation
+    url: https://github.com/oasabdul/Model-Artifact-Manager/tree/main/docs
+    about: Installation, configuration, download verification, distribution, import, and safety limits.

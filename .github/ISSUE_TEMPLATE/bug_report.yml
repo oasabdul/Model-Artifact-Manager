@@ -1,0 +1,119 @@
+name: Bug report
+description: Report a reproducible problem with downloads, verification, storage, distribution, or the CLI.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a problem. Please remove credentials, private model
+        names, absolute home paths, and registry contents before submitting. Security issues belong
+        in a private advisory, not this form.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What went wrong, and what did you expect instead?
+      placeholder: A concise description of the incorrect behaviour and its impact.
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `model-cache version`.
+      placeholder: model-cache 0.1.0
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: The smallest sequence of commands that triggers the problem.
+      placeholder: |
+        1. Run `model-cache download ...`
+        2. Run `model-cache verify ...`
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What should have happened, including any checksum, lease, or exit-code expectations.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour and diagnostics
+      description: |
+        Paste the command output and, for `--json` runs, the structured error. Redact tokens,
+        authorization headers, bucket names, and private paths.
+      render: shell
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      multiple: true
+      options:
+        - Download and resume
+        - Checksums and verification
+        - Registry and storage accounting
+        - Leases and prune/remove safety
+        - Local distribution
+        - S3 distribution
+        - Air-gapped import or manifest export
+        - Configuration and CLI
+        - Documentation or demo
+    validations:
+      required: true
+
+  - type: dropdown
+    id: checksum_provenance
+    attributes:
+      label: Checksum provenance (if verification is involved)
+      description: The value shown by `model-cache inspect` or the manifest's `checksum_source`.
+      options:
+        - Not applicable
+        - hf_lfs_sha256
+        - hf_metadata_sha256
+        - supplied_manifest
+        - local_import
+        - none / null checksum
+        - Unknown
+    validations:
+      required: false
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, Python version, filesystem, and model source.
+      placeholder: |
+        OS: Ubuntu 24.04
+        Python: 3.12.5
+        Filesystem: ext4
+        Source: Hugging Face Hub / local import / S3
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and the documentation.
+          required: true
+        - label: I removed credentials, tokens, private model data, and sensitive paths.
+          required: true
+        - label: This is not a security vulnerability (those go to a private advisory).
+          required: true
